@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+outputs/
+.env
+.DS_Store
+third_party/
+experiments/
+/datasets/
+/data/raw/
+/data/processed/
+/models/pretrained/

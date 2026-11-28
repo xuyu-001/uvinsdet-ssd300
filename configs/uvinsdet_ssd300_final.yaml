@@ -1,0 +1,54 @@
+seed: 42
+output_dir: outputs/train
+experiment_name: uvinsdet_ssd300_final
+dataset:
+  format: yolo
+  root: data/raw/uvinsdet
+  manifest: data/processed/uvinsdet/manifest.csv
+  stats: data/processed/uvinsdet/stats.json
+  num_classes: 2
+  image_size: 300
+model:
+  name: ssd300_vgg16
+  num_classes: 2
+  class_names:
+  - background
+  - insulator
+  pretrained_backbone: true
+  pretrained_detection: true
+  trainable_backbone_layers: 5
+  anchor_tuning: false
+  feature_fusion: false
+  attention: false
+  loc_loss: smooth_l1
+  score_thresh: 0.001
+  nms_thresh: 0.55
+  detections_per_img: 300
+train:
+  epochs: 60
+  batch_size: 8
+  num_workers: 4
+  amp: true
+  deterministic: true
+  optimizer: adamw
+  head_lr: 0.001
+  backbone_lr: 0.0001
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  grad_clip_norm: 10.0
+  loc_weight: 2.0
+  cls_weight: 1.0
+  early_stopping_patience: 60
+augmentation:
+  horizontal_flip: 0.5
+  color_jitter: 0.2
+  gaussian_blur: 0.1
+  random_iou_crop: 0.0
+  crop_min_scale: 0.65
+  crop_min_visible_fraction: 0.65
+eval:
+  batch_size: 8
+  num_workers: 4
+  score_thresh: 0.001
+  nms_thresh: 0.55
+  detections_per_img: 300
