@@ -1,4 +1,4 @@
-# 绝缘子串定位 · SSD300 迁移学习
+# uvinsdet-ssd300（SSD300绝缘子串定位）
 
 给定一张变电站巡检 RGB 图像，模型输出每串绝缘子的边框。本项目保留 SSD300-VGG16，把 COCO 检测器的主干和形状兼容的检测头参数迁移到单类任务，重新学习背景与绝缘子的分类。
 
@@ -54,3 +54,10 @@ python scripts/evaluate.py weights/ssd300-seed42.pth --split test --nms-threshol
 ---
 
 **分享缘起**　代码编写、实验运行和结果整理主要由 AI 完成。出于个人兴趣把过程留下来，希望这条迁移学习路线能让相近的小课题少走一点弯路。
+
+## 发布下载
+
+当前整理版提供完整代码包、仓库内随附的模型与结果，以及 SHA256 校验文件。
+
+- [GitHub Releases](https://github.com/xuyu-001/uvinsdet-ssd300/releases)
+- [自建 Git Releases](https://git.xuyu001.work/xuyu/uvinsdet-ssd300/releases)
